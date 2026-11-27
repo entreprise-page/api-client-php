@@ -51,6 +51,14 @@ final class Entreprise
     public ?string $dateCessation;
 
     /**
+     * Date de clôture du dernier exercice connu, reportée sur l'année en cours. Null si aucun bilan ne porte de date.
+     * Exemple : "2026-12-31"
+     *
+     * @readonly
+     */
+    public ?string $dateClotureExercice;
+
+    /**
      * Exemple : "2002-05-16"
      *
      * @readonly
@@ -125,6 +133,7 @@ final class Entreprise
         ?float $capitalSocial,
         array $conventions,
         ?string $dateCessation,
+        ?string $dateClotureExercice,
         ?string $dateCreation,
         Dirigeant $dirigeant,
         Effectif $effectif,
@@ -143,6 +152,7 @@ final class Entreprise
         $this->capitalSocial = $capitalSocial;
         $this->conventions = $conventions;
         $this->dateCessation = $dateCessation;
+        $this->dateClotureExercice = $dateClotureExercice;
         $this->dateCreation = $dateCreation;
         $this->dirigeant = $dirigeant;
         $this->effectif = $effectif;
@@ -168,6 +178,7 @@ final class Entreprise
             Data::nullableFloat($data, 'capital_social'),
             Data::objectList($data, 'conventions', [Convention::class, 'fromArray']),
             Data::nullableString($data, 'date_cessation'),
+            Data::nullableString($data, 'date_cloture_exercice'),
             Data::nullableString($data, 'date_creation'),
             Data::object($data, 'dirigeant', [Dirigeant::class, 'fromArray']),
             Data::object($data, 'effectif', [Effectif::class, 'fromArray']),
