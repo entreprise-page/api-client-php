@@ -51,7 +51,7 @@ final class Entreprise
     public ?string $dateCessation;
 
     /**
-     * Date de clôture du dernier exercice connu, reportée sur l'année en cours. Null si aucun bilan ne porte de date.
+     * Prochaine date de clôture d'exercice, déduite de celle du dernier exercice connu. Null si aucun bilan ne porte de date.
      * Exemple : "2026-12-31"
      *
      * @readonly
