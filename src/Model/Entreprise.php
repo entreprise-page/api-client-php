@@ -76,6 +76,14 @@ final class Entreprise
     public Effectif $effectif;
 
     /**
+     * Identifiant unique européen, null si le greffe est inconnu.
+     * Exemple : "FR7501.443061841"
+     *
+     * @readonly
+     */
+    public ?string $euid;
+
+    /**
      * @var list<Finance>
      * @readonly
      */
@@ -137,6 +145,7 @@ final class Entreprise
         ?string $dateCreation,
         Dirigeant $dirigeant,
         Effectif $effectif,
+        ?string $euid,
         array $finances,
         FormeJuridique $formeJuridique,
         ?string $greffe,
@@ -156,6 +165,7 @@ final class Entreprise
         $this->dateCreation = $dateCreation;
         $this->dirigeant = $dirigeant;
         $this->effectif = $effectif;
+        $this->euid = $euid;
         $this->finances = $finances;
         $this->formeJuridique = $formeJuridique;
         $this->greffe = $greffe;
@@ -182,6 +192,7 @@ final class Entreprise
             Data::nullableString($data, 'date_creation'),
             Data::object($data, 'dirigeant', [Dirigeant::class, 'fromArray']),
             Data::object($data, 'effectif', [Effectif::class, 'fromArray']),
+            Data::nullableString($data, 'euid'),
             Data::objectList($data, 'finances', [Finance::class, 'fromArray']),
             Data::object($data, 'forme_juridique', [FormeJuridique::class, 'fromArray']),
             Data::nullableString($data, 'greffe'),

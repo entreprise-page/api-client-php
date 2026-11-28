@@ -91,6 +91,14 @@ final class ResultatRecherche
     public ?Etablissement $etablissementLePlusProche;
 
     /**
+     * Identifiant unique européen, null si le greffe est inconnu.
+     * Exemple : "FR7501.443061841"
+     *
+     * @readonly
+     */
+    public ?string $euid;
+
+    /**
      * @var list<Finance>
      * @readonly
      */
@@ -154,6 +162,7 @@ final class ResultatRecherche
         ?int $distanceMetres,
         Effectif $effectif,
         ?Etablissement $etablissementLePlusProche,
+        ?string $euid,
         array $finances,
         FormeJuridique $formeJuridique,
         ?string $greffe,
@@ -175,6 +184,7 @@ final class ResultatRecherche
         $this->distanceMetres = $distanceMetres;
         $this->effectif = $effectif;
         $this->etablissementLePlusProche = $etablissementLePlusProche;
+        $this->euid = $euid;
         $this->finances = $finances;
         $this->formeJuridique = $formeJuridique;
         $this->greffe = $greffe;
@@ -203,6 +213,7 @@ final class ResultatRecherche
             Data::nullableInt($data, 'distance_metres'),
             Data::object($data, 'effectif', [Effectif::class, 'fromArray']),
             Data::nullableObject($data, 'etablissement_le_plus_proche', [Etablissement::class, 'fromArray']),
+            Data::nullableString($data, 'euid'),
             Data::objectList($data, 'finances', [Finance::class, 'fromArray']),
             Data::object($data, 'forme_juridique', [FormeJuridique::class, 'fromArray']),
             Data::nullableString($data, 'greffe'),
