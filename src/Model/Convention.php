@@ -25,12 +25,30 @@ final class Convention
      */
     public string $libelle;
 
+    /**
+     * Exemple : "OPCO ATLAS"
+     *
+     * @readonly
+     */
+    public ?string $opco;
+
+    /**
+     * Exemple : "https://www.opco-atlas.fr"
+     *
+     * @readonly
+     */
+    public ?string $opcoUrl;
+
     public function __construct(
         int $idcc,
-        string $libelle
+        string $libelle,
+        ?string $opco,
+        ?string $opcoUrl
     ) {
         $this->idcc = $idcc;
         $this->libelle = $libelle;
+        $this->opco = $opco;
+        $this->opcoUrl = $opcoUrl;
     }
 
     /**
@@ -41,6 +59,8 @@ final class Convention
         return new self(
             Data::int($data, 'idcc'),
             Data::string($data, 'libelle'),
+            Data::nullableString($data, 'opco'),
+            Data::nullableString($data, 'opco_url'),
         );
     }
 }

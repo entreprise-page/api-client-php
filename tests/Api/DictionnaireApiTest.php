@@ -43,12 +43,24 @@ final class DictionnaireApiTest extends ApiTestCase
 
     public function testRecupererUneConventionCollective(): void
     {
-        $this->http->willRespond(200, '{"idcc":1486,"libelle":"SYNTEC"}');
+        $this->http->willRespond(200, '{"idcc":1486,"libelle":"SYNTEC","opco":"OPCO ATLAS","opco_url":"https://www.opco-atlas.fr"}');
 
         $convention = $this->client->conventionsCollectives()->get('1486');
 
         self::assertSame('/v1/dictionnaire/convention-collective/1486', $this->http->lastRequest()->getUri()->getPath());
         self::assertSame(1486, $convention->idcc);
+        self::assertSame('OPCO ATLAS', $convention->opco);
+        self::assertSame('https://www.opco-atlas.fr', $convention->opcoUrl);
+    }
+
+    public function testConventionCollectiveSansOpco(): void
+    {
+        $this->http->willRespond(200, '{"idcc":9999,"libelle":"Convention inconnue"}');
+
+        $convention = $this->client->conventionsCollectives()->get('9999');
+
+        self::assertNull($convention->opco);
+        self::assertNull($convention->opcoUrl);
     }
 
     public function testQuota(): void
