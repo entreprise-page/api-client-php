@@ -84,6 +84,11 @@
                 }
             },
             "finances": [],
+            "contact": {
+                "site_web": null,
+                "email": null,
+                "telephone": null
+            },
             "conventions": [],
             "dirigeant": {
                 "personne_morale": [],
@@ -170,6 +175,11 @@
                 }
             },
             "finances": [],
+            "contact": {
+                "site_web": null,
+                "email": null,
+                "telephone": null
+            },
             "conventions": [],
             "dirigeant": {
                 "personne_morale": [],

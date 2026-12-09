@@ -38,6 +38,11 @@ final class Entreprise
     public ?float $capitalSocial;
 
     /**
+     * @readonly
+     */
+    public Contact $contact;
+
+    /**
      * @var list<Convention>
      * @readonly
      */
@@ -139,6 +144,7 @@ final class Entreprise
         ?string $denominationSociale,
         Activite $activitePrincipaleExercee,
         ?float $capitalSocial,
+        Contact $contact,
         array $conventions,
         ?string $dateCessation,
         ?string $dateClotureExercice,
@@ -159,6 +165,7 @@ final class Entreprise
         $this->denominationSociale = $denominationSociale;
         $this->activitePrincipaleExercee = $activitePrincipaleExercee;
         $this->capitalSocial = $capitalSocial;
+        $this->contact = $contact;
         $this->conventions = $conventions;
         $this->dateCessation = $dateCessation;
         $this->dateClotureExercice = $dateClotureExercice;
@@ -186,6 +193,7 @@ final class Entreprise
             Data::nullableString($data, 'denomination_sociale'),
             Data::object($data, 'activite_principale_exercee', [Activite::class, 'fromArray']),
             Data::nullableFloat($data, 'capital_social'),
+            Data::object($data, 'contact', [Contact::class, 'fromArray']),
             Data::objectList($data, 'conventions', [Convention::class, 'fromArray']),
             Data::nullableString($data, 'date_cessation'),
             Data::nullableString($data, 'date_cloture_exercice'),

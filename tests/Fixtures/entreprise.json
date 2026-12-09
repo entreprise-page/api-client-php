@@ -78,6 +78,11 @@
         }
     },
     "finances": [],
+    "contact": {
+        "site_web": "https://www.google.fr",
+        "email": "contact@google.fr",
+        "telephone": "+33142685300"
+    },
     "conventions": [],
     "dirigeant": {
         "personne_morale": [

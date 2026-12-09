@@ -28,6 +28,9 @@ final class EntrepriseApiTest extends ApiTestCase
         self::assertSame(48.112573, $entreprise->siegeSocial->adresse->coordonnees->latitude);
         self::assertNull($entreprise->registre->rcs, 'rcs est omis par l\'API quand il est absent');
         self::assertSame([], $entreprise->finances);
+        self::assertSame('https://www.google.fr', $entreprise->contact->siteWeb);
+        self::assertSame('contact@google.fr', $entreprise->contact->email);
+        self::assertSame('+33142685300', $entreprise->contact->telephone);
         self::assertSame('actif', $entreprise->meta->statut->code);
         self::assertNull($entreprise->meta->statut->date);
         self::assertSame('Dupont', $entreprise->dirigeant->personnePhysique[0]->nom);
