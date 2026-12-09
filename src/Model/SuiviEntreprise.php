@@ -33,6 +33,11 @@ final class SuiviEntreprise
     public string $adresse;
 
     /**
+     * @readonly
+     */
+    public SuiviContact $contact;
+
+    /**
      * Exemple : "1955-01-01"
      *
      * @readonly
@@ -91,6 +96,7 @@ final class SuiviEntreprise
         string $activiteCode,
         ?string $activiteLibelle,
         string $adresse,
+        SuiviContact $contact,
         ?string $dateEnActivite,
         ?string $dateEnCessation,
         ?string $denomination,
@@ -103,6 +109,7 @@ final class SuiviEntreprise
         $this->activiteCode = $activiteCode;
         $this->activiteLibelle = $activiteLibelle;
         $this->adresse = $adresse;
+        $this->contact = $contact;
         $this->dateEnActivite = $dateEnActivite;
         $this->dateEnCessation = $dateEnCessation;
         $this->denomination = $denomination;
@@ -122,6 +129,7 @@ final class SuiviEntreprise
             Data::string($data, 'activite_code'),
             Data::nullableString($data, 'activite_libelle'),
             Data::string($data, 'adresse'),
+            Data::object($data, 'contact', [SuiviContact::class, 'fromArray']),
             Data::nullableString($data, 'date_en_activite'),
             Data::nullableString($data, 'date_en_cessation'),
             Data::nullableString($data, 'denomination'),

@@ -68,6 +68,10 @@ final class SuiviApiTest extends ApiTestCase
         self::assertNull($liste->entreprises[1]->denomination);
         self::assertNull($liste->entreprises[1]->activiteLibelle);
         self::assertFalse($liste->entreprises[1]->estActive);
+        self::assertSame('https://totalenergies.com', $liste->entreprises[0]->contact->siteWeb);
+        self::assertSame('+33147444546', $liste->entreprises[0]->contact->telephone);
+        self::assertNull($liste->entreprises[0]->contact->email);
+        self::assertNull($liste->entreprises[1]->contact->siteWeb);
     }
 
     public function testSavoirSiUneEntrepriseEstSuivie(): void

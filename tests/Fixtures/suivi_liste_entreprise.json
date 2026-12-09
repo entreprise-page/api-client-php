@@ -20,7 +20,12 @@
       "date_en_cessation": null,
       "est_diffusable": true,
       "est_active": true,
-      "statut": { "code": "actif", "date": "1954-01-01" }
+      "statut": { "code": "actif", "date": "1954-01-01" },
+      "contact": {
+        "site_web": "https://totalenergies.com",
+        "email": null,
+        "telephone": "+33147444546"
+      }
     },
     {
       "siren": "552032534",
@@ -33,7 +38,8 @@
       "date_en_cessation": "2024-12-31",
       "est_diffusable": false,
       "est_active": false,
-      "statut": { "code": "cessee", "date": "2024-12-31" }
+      "statut": { "code": "cessee", "date": "2024-12-31" },
+      "contact": { "site_web": null, "email": null, "telephone": null }
     }
   ]
 }
